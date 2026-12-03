@@ -42,6 +42,12 @@ jobs:
           --exclude-module tkinter
           edv_main.py
 
+      - name: ZIP fayllar (e-poçt / mesajla göndərmək üçün)
+        shell: pwsh
+        run: |
+          Compress-Archive -Path dist/EDV_Hesabati.exe -DestinationPath dist/EDV_Hesabati.zip -Force
+          Compress-Archive -Path dist/RahatHesabat.exe -DestinationPath dist/RahatHesabat.zip -Force
+
       - name: Yüklənə bilən fayl — Rahat Hesabat
         uses: actions/upload-artifact@v4
         with:
@@ -63,10 +69,12 @@ jobs:
           make_latest: true
           body: |
             Həmişə ən son yığılmış proqramlar. Commit: ${{ github.sha }}
-            ƏDV Hesabatı: EDV_Hesabati.exe · Rahat Hesabat: RahatHesabat.exe
+            ƏDV Hesabatı: EDV_Hesabati.exe (.zip) · Rahat Hesabat: RahatHesabat.exe (.zip)
           files: |
             dist/RahatHesabat.exe
             dist/EDV_Hesabati.exe
+            dist/RahatHesabat.zip
+            dist/EDV_Hesabati.zip
 
       - name: Release (yalnız v* teqi ilə)
         if: startsWith(github.ref, 'refs/tags/v')
